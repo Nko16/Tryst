@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRYST | Where Stories Begin</title>
+    <style>
+        /* Import fonts - Playfair Display for headings, Poppins for body */
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #F5EFE6;
+            color: #111111;
+            overflow-x: hidden;
+            cursor: auto;
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* ========== PREMIUM LOADER ANIMATION ========== */
+        .loader {
+            position: fixed;
+            inset: 0;
+            background: #7B1E2B;
+            background: linear-gradient(135deg, #7B1E2B 0%, #5a1620 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+            transition: opacity 0.8s cubic-bezier(0.645, 0.045, 0.355, 1), visibility 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-content {
+            text-align: center;
+            position: relative;
+        }
+
+        .blur-text {
+            font-size: clamp(3rem, 15vw, 7rem);
+            font-weight: 900;
+            color: #F5EFE6;
+            display: flex;
+            justify-content: center;
+            letter-spacing: 12px;
+            text-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            margin-bottom: 2rem;
+        }
+
+        .blur-text span {
+            display: inline-block;
+            opacity: 0;
+            filter: blur(15px);
+            transform: translateY(-100px) rotate(-5deg);
+            animation: cinematicReveal 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            text-shadow: 0 0 20px rgba(212, 160, 23, 0.5);
+        }
+
+        @keyframes cinematicReveal {
+            0% {
+                opacity: 0;
+                filter: blur(20px);
+                transform: translateY(-150px) rotate(-10deg);
+            }
+            40% {
+                opacity: 0.8;
+                filter: blur(5px);
+                transform: translateY(10px) rotate(2deg);
+            }
+            70% {
+                opacity: 0.9;
+                filter: blur(2px);
+                transform: translateY(-5px) rotate(-1deg);
+            }
+            100% {
+                opacity: 1;
+                filter: blur(0);
+                transform: translateY(0) rotate(0);
+            }
+        }
+
+        .loader-bar-container {
+            width: 300px;
+            height: 3px;
+            background: rgba(245, 239, 230, 0.2);
+            border-radius: 3px;
+            position: relative;
+            overflow: hidden;
+            margin: 0 auto;
+            box-shadow: 0 0 20px rgba(212, 160, 23, 0.3);
+        }
+
+        .loader-bar {
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, #D4A017, #F5EFE6, #D4A017, transparent);
+            animation: barGlide 2s cubic-bezier(0.645, 0.045, 0.355, 1) infinite;
+            box-shadow: 0 0 20px #D4A017;
+        }
+
+        @keyframes barGlide {
+            0% {
+                left: -100%;
+            }
+            50% {
+                left: 0;
+            }
+            100% {
+                left: 100%;
+            }
+        }
+
+        .loader-subtitle {
+            color: #F5EFE6;
+            font-size: 0.9rem;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin-top: 1.5rem;
+            opacity: 0.7;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 300;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        /* Navigation - Updated to only show at top */
+        nav {
+            position: fixed;
+            width: 100%;
+            padding: 1.5rem 5%;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, background 0.3s ease, padding 0.3s ease;
+            transform: translateY(0);
+        }
+
+        nav.hidden {
+            transform: translateY(-100%);
+        }
+
+        nav.scrolled {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 1rem 5%;
+        }
+
+        nav.show-on-top {
+            transform: translateY(0);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: 8px;
+            color: #F5EFE6;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo:hover {
+            color: #D4A017;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #F5EFE6;
+            font-weight: 400;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            position: relative;
+            padding: 0.5rem 0;
+            cursor: pointer;
+            transition: color 0.3s;
+            text-transform: uppercase;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-links a:hover {
+            color: #D4A017;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #D4A017;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+
+        .reserve-nav-btn {
+            background: rgba(212, 160, 23, 0.9);
+            border: none;
+            color: #F5EFE6;
+            padding: 0.7rem 2rem;
+            border-radius: 0;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .reserve-nav-btn:hover {
+            background: #D4A017;
+            color: #111111;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: url('photo_2026-02-20_20-04-58.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(123, 30, 43, 0.6) 0%, rgba(31, 61, 43, 0.6) 100%);
+            z-index: 0;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            max-width: 900px;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 10vw, 7rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+            letter-spacing: 12px;
+            color: #F5EFE6;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content p {
+            font-size: clamp(1rem, 3vw, 1.8rem);
+            font-weight: 300;
+            letter-spacing: 6px;
+            margin-bottom: 2.5rem;
+            color: #F5EFE6;
+            animation: fadeInUp 1s ease 0.2s both;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            animation: fadeInUp 1s ease 0.4s both;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: #7B1E2B;
+            color: #F5EFE6;
+            text-decoration: none;
+            border: none;
+            font-weight: 500;
+            letter-spacing: 3px;
+            transition: all 0.3s;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            border-radius: 0;
+        }
+
+        .cta-button:hover {
+            background: #D4A017;
+            color: #111111;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .cta-button.secondary {
+            background: transparent;
+            border: 2px solid #F5EFE6;
+            color: #F5EFE6;
+        }
+
+        .cta-button.secondary:hover {
+            background: #F5EFE6;
+            color: #7B1E2B;
+            border-color: #F5EFE6;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Scroll reveal animations */
+        .reveal {
+            position: relative;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* About Section */
+        .about {
+            padding: 8rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #7B1E2B;
+            line-height: 1.2;
+        }
+
+        .about-content p {
+            color: #1F3D2B;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .about-image {
+            position: relative;
+            height: 600px;
+            overflow: hidden;
+            box-shadow: 20px 20px 0 #D4A017;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(123, 30, 43, 0.2) 0%, transparent 100%);
+        }
+
+        /* ========== REDESIGNED MENU SECTION ========== */
+        .menu {
+            padding: 8rem 5%;
+            background: linear-gradient(135deg, #faf7f2 0%, #f5efe6 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 300px;
+            height: 300px;
+            background: rgba(212, 160, 23, 0.03);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .menu::after {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            left: -100px;
+            width: 400px;
+            height: 400px;
+            background: rgba(123, 30, 43, 0.02);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .menu-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 3.8rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: #7B1E2B;
+            letter-spacing: 2px;
+            position: relative;
+            width: 100%;
+            text-align: center;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: #D4A017;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #1F3D2B;
+            font-size: 1.3rem;
+            margin-bottom: 5rem;
+            font-style: italic;
+            font-weight: 300;
+            letter-spacing: 1px;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* Menu category tabs */
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .menu-tab {
+            padding: 0.8rem 2.5rem;
+            background: transparent;
+            border: 2px solid rgba(123, 30, 43, 0.2);
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: #7B1E2B;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            border-radius: 0;
+        }
+
+        .menu-tab:hover {
+            border-color: #D4A017;
+            color: #D4A017;
+        }
+
+        .menu-tab.active {
+            background: #7B1E2B;
+            border-color: #7B1E2B;
+            color: #F5EFE6;
+        }
+
+        /* Menu grid - redesigned */
+        .menu-grid {
+            display: none;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+        }
+
+        .menu-grid.active {
+            display: grid;
+        }
+
+        .menu-category {
+            background: #FFFFFF;
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            border: 1px solid rgba(212, 160, 23, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-category::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, #7B1E2B, #D4A017);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .menu-category:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px -10px rgba(123, 30, 43, 0.2);
+            border-color: rgba(212, 160, 23, 0.3);
+        }
+
+        .menu-category:hover::before {
+            opacity: 1;
+        }
+
+        .menu-category h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: #7B1E2B;
+            margin-bottom: 2rem;
+            position: relative;
+            padding-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .menu-category h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: #D4A017;
+        }
+
+        .menu-items {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 1rem 0;
+            border-bottom: 1px dashed rgba(31, 61, 43, 0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .menu-item:hover {
+            padding-left: 1rem;
+            background: rgba(212, 160, 23, 0.02);
+            border-bottom-color: #D4A017;
+        }
+
+        .menu-item-info {
+            flex: 1;
+        }
+
+        .menu-item-info h4 {
+            font-size: 1.3rem;
+            color: #1F3D2B;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .menu-item-info p {
+            color: #7B1E2B;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            font-style: italic;
+            line-height: 1.4;
+        }
+
+        .menu-item-price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #D4A017;
+            margin-left: 1.5rem;
+            font-family: 'Playfair Display', serif;
+            position: relative;
+        }
+
+        .menu-item-price::before {
+            content: '$';
+            font-size: 0.9rem;
+            position: relative;
+            top: -5px;
+            right: 2px;
+            opacity: 0.7;
+        }
+
+        /* Signature badge */
+        .signature-badge {
+            display: inline-block;
+            background: #D4A017;
+            color: #111;
+            font-size: 0.7rem;
+            padding: 0.2rem 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-left: 0.8rem;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+
+        /* Chef's special highlight */
+        .menu-item.special {
+            background: rgba(212, 160, 23, 0.05);
+            border-left: 2px solid #D4A017;
+            padding-left: 1rem;
+        }
+
+        /* Gallery Section - Fixed title centering */
+        .gallery {
+            padding: 8rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .gallery .section-title {
+            text-align: center;
+            width: 100%;
+        }
+
+        .gallery .section-subtitle {
+            text-align: center;
+            width: 100%;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .gallery-item {
+            height: 350px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            border-radius: 8px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(123, 30, 43, 0.9), transparent);
+            padding: 2rem;
+            transform: translateY(100%);
+            transition: transform 0.4s;
+            color: #F5EFE6;
+        }
+
+        .gallery-item:hover .gallery-item-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-item-overlay h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 8rem 5%;
+            background: #1F3D2B;
+            position: relative;
+        }
+
+        .contact-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+        }
+
+        .contact-card {
+            background: #F5EFE6;
+            padding: 3rem 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            border-bottom: 3px solid #D4A017;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .contact-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: #7B1E2B;
+        }
+
+        .contact-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #7B1E2B;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card p {
+            color: #1F3D2B;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-btn {
+            background: transparent;
+            border: 2px solid #C46A3C;
+            color: #C46A3C;
+            padding: 0.8rem 2rem;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            border-radius: 4px;
+        }
+
+        .contact-btn:hover {
+            background: #C46A3C;
+            color: #F5EFE6;
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #F5EFE6;
+            padding: 3rem;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            border-left: 5px solid #D4A017;
+            animation: fadeInUp 0.5s ease forwards;
+            border-radius: 8px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: #7B1E2B;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        .modal h2 {
+            font-family: 'Playfair Display', serif;
+            color: #7B1E2B;
+            margin-bottom: 2rem;
+            font-size: 2.2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            background: #FFFFFF;
+            border: 1px solid rgba(31, 61, 43, 0.2);
+            font-family: 'Poppins', sans-serif;
+            border-radius: 4px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #D4A017;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: #7B1E2B;
+            border: none;
+            color: #F5EFE6;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 4px;
+        }
+
+        .submit-btn:hover {
+            background: #D4A017;
+            color: #111111;
+        }
+
+        /* Footer */
+        footer {
+            background: #111111;
+            color: #F5EFE6;
+            text-align: center;
+            padding: 4rem;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: 8px;
+            color: #D4A017;
+            margin-bottom: 2rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #F5EFE6;
+            text-decoration: none;
+            transition: color 0.3s;
+            cursor: pointer;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+        }
+
+        .footer-links a:hover {
+            color: #D4A017;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .social-links a {
+            color: #F5EFE6;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            color: #D4A017;
+            transform: translateY(-3px);
+        }
+
+        /* Floating particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9997;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(212, 160, 23, 0.2);
+            border-radius: 0; 
+            animation: float-particle 20s infinite;
+        }
+
+        @keyframes float-particle {
+            from {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(-100vh) scale(1);
+                opacity: 0.3;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .menu-grid.active {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .contact-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-grid.active {
+                grid-template-columns: 1fr;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .menu-tabs {
+                gap: 0.8rem;
+            }
+            
+            .menu-tab {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.9rem;
+            }
+            
+            .about {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+
+    <!-- PREMIUM CINEMATIC LOADER -->
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div id="blurText" class="blur-text"></div>
+            <div class="loader-bar-container">
+                <div class="loader-bar"></div>
+            </div>
+            <div class="loader-subtitle">Where Stories Begin</div>
+        </div>
+    </div>
+
+    <div class="modal" id="reservation-modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <h2>Reserve Your Table</h2>
+            <form onsubmit="submitReservation(event)">
+                <div class="form-group">
+                    <input type="text" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Email Address" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" placeholder="Phone Number" required>
+                </div>
+                <div class="form-group">
+                    <input type="date" required>
+                </div>
+                <div class="form-group">
+                    <input type="time" required>
+                </div>
+                <div class="form-group">
+                    <select required>
+                        <option value="">Number of Guests</option>
+                        <option value="1">1 Person</option>
+                        <option value="2">2 People</option>
+                        <option value="3">3 People</option>
+                        <option value="4">4 People</option>
+                        <option value="5">5+ People</option>
+                    </select>
+                </div>
+                <button type="submit" class="submit-btn">Confirm Reservation</button>
+            </form>
+        </div>
+    </div>
+
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="scrollToSection('home')">TRYST</div>
+            <div class="nav-links">
+                <a onclick="scrollToSection('home')">HOME</a>
+                <a onclick="scrollToSection('about')">ABOUT</a>
+                <a onclick="scrollToSection('menu')">MENU</a>
+                <a onclick="scrollToSection('gallery')">GALLERY</a>
+                <a onclick="scrollToSection('contact')">CONTACT</a>
+            </div>
+            <button class="reserve-nav-btn" onclick="openModal()">RESERVE</button>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        
+        <div class="hero-content">
+            <h1 class="reveal">TRYST</h1>
+            <p class="reveal">Where Stories Begin</p>
+            <div class="hero-buttons reveal">
+                <button class="cta-button" onclick="openModal()">RESERVE A TABLE</button>
+                <button class="cta-button secondary" onclick="scrollToSection('menu')">EXPLORE MENU</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="about-content reveal">
+            <h2>An Intimate Escape in the Heart of the City</h2>
+            <p>Tucked away from the bustling streets, TRYST is a sanctuary where time slows down and every moment is meant to be savored. Our space combines rustic charm with urban sophistication—warm terracotta walls, deep wine-red banquettes, and accents of mustard yellow that catch the golden hour light.</p>
+            <p>We believe that the best conversations happen over shared plates and perfectly crafted cocktails. Our menu draws inspiration from European bistros and Mediterranean traditions, using locally-sourced ingredients transformed into dishes that feel both familiar and exciting.</p>
+            <p>Whether you're here for a quiet morning coffee, a long lunch with friends, or an intimate dinner, TRYST offers the perfect backdrop for your story.</p>
+        </div>
+        <div class="about-image reveal">
+            <img src="photo_2026-02-21_11-16-01.jpg" alt="Restaurant Interior">
+            <div class="image-overlay"></div>
+        </div>
+    </section>
+
+    <!-- ========== REDESIGNED MENU SECTION ========== -->
+    <section id="menu" class="menu">
+        <div class="menu-container">
+            <h2 class="section-title reveal">Our Offerings</h2>
+            <p class="section-subtitle reveal">Crafted with passion, served with love</p>
+
+            <!-- Category Tabs -->
+            <div class="menu-tabs reveal">
+                <button class="menu-tab active" onclick="showMenuCategory('drinks')">Drinks</button>
+                <button class="menu-tab" onclick="showMenuCategory('dishes')">Signature Dishes</button>
+                <button class="menu-tab" onclick="showMenuCategory('desserts')">Desserts & Wine</button>
+            </div>
+
+            <!-- Drinks Menu -->
+            <div id="drinks-menu" class="menu-grid active">
+                <div class="menu-category reveal">
+                    <h3>Coffee & Espresso</h3>
+                    <div class="menu-items">
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h4>House Espresso <span class="signature-badge">Signature</span></h4>
+                                <p>Single-origin, rich crema, dark chocolate notes</p>
+                            </div>
+                            <div class="menu-item-price">4.50</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h4>Honey Lavender Latte</h4>
+                                <p>Local honey, organic lavender, oat milk</p>
+                            </div>
+                            <div class="menu-item-price">5.50</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h4>Spiced Cold Brew</h4>
+                                <p>16-hour steep, cinnamon, orange zest</p>
+                            </div>
+                            <div class="menu-item-price">5.00</div>
+                        </div>
+                        <div class="menu-item special">
+                            <div class="menu-item-info">
+                                <h4>Turmeric Golden Milk</h4>
+                                <p>Fresh turmeric, ginger, coconut milk</p>
+                            </div>
+                            <div class="menu-item-price">5.50</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-category reveal">
+                    <h3>Specialty</h3>
+                    <div class="menu-items">
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h4>Matcha Latte</h4>
+                                <p>Ceremonial grade, house-made vanilla syrup</p>
+                            </div>
+                            <div class="menu-item-price">5.50</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h4>Spanish Latte</h4>
+                                <p>Sweetened condensed milk, double espresso</p>
+                            </div>
+                            <div class="menu-item-price">5.50</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h4>Irish Coffee</h4>
+                                <p>Irish whiskey, brown sugar, heavy cream</p>
+                            </div>
+                            <div class="menu-item-price">9.00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-category reveal">
+                    <h3>Tea & More</h3>
+                    <div class="menu-items">
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h4>House Chai</h4>
+                                <p>Masala blend, choice of milk</p>
+                            </div>
+                            <div class="menu-item-price">4.50</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h4>Fresh Mint Tea</h4>
+                                <p>Organic mint, honey on request</p>
+                            </div>
+                            <div class="menu-item-price">4.00</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h4>Hot Chocolate</h4>
+                                <p>Belgian chocolate, house-made marshmallow</p>
+                            </div>
+                            <div class="menu-item-price">5.00</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Signature Dishes Menu -->
+            <div id="dishes-menu" class="menu-grid">
+                <div class="menu-category reveal">
+                    <h3>Pizza</h3>
+                    <div class="menu-items">
+                        <div class="menu-item special">
+                            <div class="menu-item-info">
+                                <h4>Truffle Mushroom Pizza <span class="signature-badge">Chef's Special</span></h4>
+                                <p>Wild mushrooms, fontina, truffle oil, arugula</p>
+                            </div>
+                            <div class="menu-item-price">18.00</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h4>Spicy Soppressata</h4>
+                                <p>San Marzano, fresh mozzarella, hot honey</p>
+                            </div>
+                            <div class="menu-item-price">19.00</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h4>Margherita Classica</h4>
+                                <p>San Marzano, buffalo mozzarella, basil</p>
+                            </div>
+                            <div class="menu-item-price">16.00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-category reveal">
+                    <h3>Starters</h3>
+                    <div class="menu-items">
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h4>Burrata & Heirloom</h4>
+                                <p>Balsamic glaze, fresh basil, toasted focaccia</p>
+                            </div>
+                            <div class="menu-item-price">14.00</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h4>Polenta Fries</h4>
+                                <p>Truffle aioli, parmesan</p>
+                            </div>
+                            <div class="menu-item-price">9.00</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h4>Octopus Carpaccio</h4>
+                                <p>Citrus, smoked paprika, microgreens</p>
+                            </div>
+                            <div class="menu-item-price">16.00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-category reveal">
+                    <h3>Mains</h3>
+                    <div class="menu-items">
+                        <div class="menu-item special">
+                            <div class="menu-item-info">
+                                <h4>Handmade Pappardelle</h4>
+                                <p>Slow-braised short rib ragù, Parmigiano</p>
+                            </div>
+                            <div class="menu-item-price">24.00</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h4>Sea Bass</h4>
+                                <p>Citrus beurre blanc, seasonal vegetables</p>
+                            </div>
+                            <div class="menu-item-price">28.00</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h4>Risotto ai Funghi</h4>
+                                <p>Wild mushrooms, parmesan, truffle oil</p>
+                            </div>
+                            <div class="menu-item-price">22.00</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Desserts & Wine Menu -->
+            <div id="desserts-menu" class="menu-grid">
+                <div class="menu-category reveal">
+                    <h3>Desserts</h3>
+                    <div class="menu-items">
+                        <div class="menu-item special">
+                            <div class="menu-item-info">
+                                <h4>Classic Tiramisu</h4>
+                                <p>Espresso ladyfingers, mascarpone, cocoa</p>
+                            </div>
+                            <div class="menu-item-price">9.00</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h4>Olive Oil Cake</h4>
+                                <p>Lemon zest, fresh berries, vanilla bean cream</p>
+                            </div>
+                            <div class="menu-item-price">10.00</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h4>Flourless Chocolate Cake</h4>
+                                <p>Dark chocolate ganache, raspberry coulis</p>
+                            </div>
+                            <div class="menu-item-price">9.00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-category reveal">
+                    <h3>Wine by Glass</h3>
+                    <div class="menu-items">
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h4>Cabernet Sauvignon</h4>
+                                <p>Napa Valley, rich blackberry, oak finish</p>
+                            </div>
+                            <div class="menu-item-price">14.00</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h4>Prosecco Superiore</h4>
+                                <p>Veneto, crisp apple, floral notes</p>
+                            </div>
+                            <div class="menu-item-price">11.00</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h4>Pinot Grigio</h4>
+                                <p>Alto Adige, citrus, mineral finish</p>
+                            </div>
+                            <div class="menu-item-price">12.00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-category reveal">
+                    <h3>Wine by Bottle</h3>
+                    <div class="menu-items">
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h4>Château Montrose</h4>
+                                <p>Saint-Estèphe, 2015, full-bodied</p>
+                            </div>
+                            <div class="menu-item-price">89.00</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h4>Cloudy Bay Sauvignon Blanc</h4>
+                                <p>Marlborough, 2022, tropical notes</p>
+                            </div>
+                            <div class="menu-item-price">48.00</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h4>Dom Pérignon</h4>
+                                <p>Vintage 2012, prestigious champagne</p>
+                            </div>
+                            <div class="menu-item-price">195.00</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="gallery">
+        <h2 class="section-title reveal">The Experience</h2>
+        <p class="section-subtitle reveal">A glimpse into our world</p>
+        <div class="gallery-grid">
+            <div class="gallery-item reveal">
+                <img src="https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&q=80&w=600" alt="Plating">
+                <div class="gallery-item-overlay">
+                    <h3>Culinary Art</h3>
+                </div>
+            </div>
+            <div class="gallery-item reveal">
+                <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&q=80&w=600" alt="Cocktails">
+                <div class="gallery-item-overlay">
+                    <h3>Mixology</h3>
+                </div>
+            </div>
+            <div class="gallery-item reveal">
+                <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&q=80&w=600" alt="Atmosphere">
+                <div class="gallery-item-overlay">
+                    <h3>Ambiance</h3>
+                </div>
+            </div>
+            <div class="gallery-item reveal">
+                <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&q=80&w=600" alt="Dining">
+                <div class="gallery-item-overlay">
+                    <h3>Shared Moments</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="contact-container">
+            <div class="contact-card reveal">
+                <div class="contact-icon">📍</div>
+                <h3>Visit Us</h3>
+                <p>123 Culinary Avenue<br>Metropolis, NY 10012</p>
+                <button class="contact-btn">Get Directions</button>
+            </div>
+            <div class="contact-card reveal">
+                <div class="contact-icon">🕒</div>
+                <h3>Hours</h3>
+                <p>Mon - Thu: 11am - 10pm<br>Fri - Sun: 10am - 11pm</p>
+                <button class="contact-btn" onclick="openModal()">Book Now</button>
+            </div>
+            <div class="contact-card reveal">
+                <div class="contact-icon">✉️</div>
+                <h3>Contact</h3>
+                <p>hello@trystrestaurant.com<br>+1 (555) 123-4567</p>
+                <button class="contact-btn">Email Us</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">TRYST</div>
+        <div class="footer-links">
+            <a onclick="scrollToSection('home')">HOME</a>
+            <a onclick="scrollToSection('about')">OUR STORY</a>
+            <a onclick="scrollToSection('menu')">MENU</a>
+            <a onclick="scrollToSection('gallery')">GALLERY</a>
+            <a onclick="scrollToSection('contact')">LOCATIONS</a>
+        </div>
+        <div class="social-links">
+            <a href="#">Instagram</a>
+            <a href="#">Facebook</a>
+            <a href="#">Twitter</a>
+        </div>
+        <p style="opacity: 0.5; font-size: 0.8rem; margin-top: 2rem;">&copy; 2026 TRYST Restaurant. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // --- 1. PREMIUM LOADER WITH BLUR TEXT ANIMATION ---
+        const text = "TRYST";
+        const delay = 120; // Slightly slower for more dramatic effect
+        const container = document.getElementById("blurText");
+        const loader = document.getElementById("loader");
+
+        const letters = text.split("");
+
+        letters.forEach((letter, index) => {
+            const span = document.createElement("span");
+            span.innerHTML = letter === " " ? "&nbsp;" : letter;
+            span.style.animationDelay = (index * delay) + "ms";
+            container.appendChild(span);
+        });
+
+        const totalTime = (letters.length * delay) + 1500; // Extra time to enjoy the animation
+
+        setTimeout(() => {
+            loader.classList.add("hidden");
+        }, totalTime);
+
+        // --- 2. Scroll Reveal Animation ---
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal();
+
+        // --- 3. Smooth Scrolling & Navbar with hide on scroll ---
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if(element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Hide navbar when scrolling down, only show when at the very top
+        let lastScrollTop = 0;
+        const navbar = document.getElementById('navbar');
+        
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            // Add scrolled class for background change
+            if (scrollTop > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+            
+            // Only show navbar when at the very top of the page
+            if (scrollTop > 10) {
+                navbar.classList.add('hidden');
+            } else {
+                navbar.classList.remove('hidden');
+            }
+            
+            lastScrollTop = scrollTop;
+        });
+
+        // --- 4. Modal Logic ---
+        const modal = document.getElementById('reservation-modal');
+        function openModal() {
+            modal.classList.add('active');
+        }
+        function closeModal() {
+            modal.classList.remove('active');
+        }
+        
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        function submitReservation(e) {
+            e.preventDefault();
+            alert("Thank you! Your reservation request has been received. We will contact you shortly to confirm.");
+            closeModal();
+            e.target.reset();
+        }
+
+        // --- 5. Menu Category Switching ---
+        function showMenuCategory(category) {
+            // Hide all menu grids
+            document.getElementById('drinks-menu').classList.remove('active');
+            document.getElementById('dishes-menu').classList.remove('active');
+            document.getElementById('desserts-menu').classList.remove('active');
+            
+            // Show selected menu grid
+            document.getElementById(category + '-menu').classList.add('active');
+            
+            // Update active tab styling
+            const tabs = document.querySelectorAll('.menu-tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Find and activate the clicked tab
+            event.target.classList.add('active');
+        }
+
+        // --- 6. Particles Generator ---
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 20;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                const size = Math.random() * 5 + 2;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${Math.random() * 100}vw`;
+                particle.style.animationDuration = `${Math.random() * 10 + 10}s`;
+                particle.style.animationDelay = `${Math.random() * 10}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+        createParticles();
+    </script>
+</body>
+</html>
